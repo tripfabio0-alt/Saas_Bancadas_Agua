@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SaaS Industrial Bancadas — Dark SCADA theme (Indigo/Lavender) */
+
+@layer base {
+  :root {
+    /* Forçamos dark como tema único do SaaS */
+    --background: 226 47% 6%;
+    --foreground: 230 30% 92%;
+
+    --card: 224 40% 9%;
+    --card-foreground: 230 30% 92%;
+    --card-elevated: 224 38% 12%;
+
+    --popover: 224 40% 9%;
+    --popover-foreground: 230 30% 92%;
+
+    /* Azul Zenner */
+    --primary: 200 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 200 100% 60%;
+
+    --secondary: 224 20% 12%;
+    --secondary-foreground: 230 30% 92%;
+
+    --muted: 224 20% 10%;
+    --muted-foreground: 230 15% 60%;
+
+    --accent: 200 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 145 70% 50%;
+    --success-foreground: 145 80% 8%;
+
+    --warning: 38 95% 60%;
+    --warning-foreground: 38 90% 10%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 224 20% 12%;
+    --input: 224 20% 10%;
+    --ring: 200 100% 45%;
+
+    --radius: 0.75rem;
+
+    /* Gradients & shadows */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-card: linear-gradient(180deg, hsl(224 40% 11%), hsl(224 40% 8%));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+    --shadow-glow: 0 0 40px -10px hsl(var(--primary) / 0.4);
+    --shadow-card: 0 4px 24px -8px hsl(226 60% 2% / 0.6);
+    --shadow-elevated: 0 10px 40px -12px hsl(226 60% 2% / 0.8);
+
+    /* Sidebar */
+    --sidebar-background: 226 50% 5%;
+    --sidebar-foreground: 230 25% 80%;
+    --sidebar-primary: 200 100% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 226 35% 12%;
+    --sidebar-accent-foreground: 230 30% 92%;
+    --sidebar-border: 226 30% 14%;
+    --sidebar-ring: 200 100% 45%;
+  }
+
+  .dark {
+    /* mesmo tema (single-mode dark) */
+    --background: 226 47% 6%;
+    --foreground: 230 30% 92%;
+    --card: 224 40% 9%;
+    --card-foreground: 230 30% 92%;
+    --popover: 224 40% 9%;
+    --popover-foreground: 230 30% 92%;
+    --primary: 200 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 224 20% 12%;
+    --secondary-foreground: 230 30% 92%;
+    --muted: 224 20% 10%;
+    --muted-foreground: 230 15% 60%;
+    --accent: 200 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 224 20% 12%;
+    --input: 224 20% 10%;
+    --ring: 200 100% 45%;
+    --sidebar-background: 226 50% 5%;
+    --sidebar-foreground: 230 25% 80%;
+    --sidebar-primary: 200 100% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 226 35% 12%;
+    --sidebar-accent-foreground: 230 30% 92%;
+    --sidebar-border: 226 30% 14%;
+    --sidebar-ring: 200 100% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-image:
+      radial-gradient(circle at 15% 10%, hsl(200 100% 40% / 0.08), transparent 40%),
+      radial-gradient(circle at 85% 90%, hsl(200 100% 40% / 0.08), transparent 40%);
+    background-attachment: fixed;
+  }
+
+  [data-sidebar="sidebar"] {
+    background-image: url("/Banner_Esquerdo.png");
+    background-size: 70% auto;
+    background-position: top left;
+    background-repeat: no-repeat;
+    background-color: transparent !important;
+  }
+
+  /* Barra de rolagem única, sutil e moderna para o menu lateral */
+  [data-sidebar="content"],
+  .custom-sidebar-scroll {
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(0, 153, 230, 0.45) transparent !important;
+  }
+  [data-sidebar="content"]::-webkit-scrollbar,
+  .custom-sidebar-scroll::-webkit-scrollbar {
+    width: 5px !important;
+    display: block !important;
+  }
+  [data-sidebar="content"]::-webkit-scrollbar-track,
+  .custom-sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+  [data-sidebar="content"]::-webkit-scrollbar-thumb,
+  .custom-sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgba(0, 153, 230, 0.45) !important;
+    border-radius: 9999px !important;
+  }
+  [data-sidebar="content"]::-webkit-scrollbar-thumb:hover,
+  .custom-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 153, 230, 0.85) !important;
+  }
+
+  /* Impede qualquer barra de rolagem secundária nos elementos internos */
+  [data-sidebar="sidebar"],
+  [data-sidebar="group"],
+  .sidebar-inner-container {
+    overflow: visible !important;
+    scrollbar-width: none !important;
+  }
+  [data-sidebar="sidebar"]::-webkit-scrollbar,
+  [data-sidebar="group"]::-webkit-scrollbar,
+  .sidebar-inner-container::-webkit-scrollbar {
+    display: none !important;
+  }
+}
+
+@layer utilities {
+  .gradient-primary { background: var(--gradient-primary); }
+  .gradient-card { background: var(--gradient-card); }
+  .gradient-accent { background: var(--gradient-accent); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-card-elevated { background-color: hsl(var(--card-elevated)); }
+  .text-success { color: hsl(var(--success)); }
+  .bg-success { background-color: hsl(var(--success)); }
+  .text-warning { color: hsl(var(--warning)); }
+  .bg-warning { background-color: hsl(var(--warning)); }
+  .border-glow { box-shadow: 0 0 0 1px hsl(var(--primary) / 0.3), 0 0 20px hsl(var(--primary) / 0.15); }
+}
+
+@media print {
+  .print-hide { display: none !important; }
+  body { background: white !important; color: black !important; }
+  .text-foreground { color: black !important; }
+  .bg-card { background: white !important; border: 1px solid #ccc !important; box-shadow: none !important; }
+  /* Make modal print nicely */
+  .fixed.inset-0 { position: static !important; }
+  #diario-bordo-print-area { max-height: none !important; overflow: visible !important; }
+}
+
+/* Custom Driver.js Dark SCADA Popover Theme */
+.driver-popover.saas-driver-popover {
+  background: hsl(224 40% 9% / 0.96) !important;
+  color: hsl(230 30% 92%) !important;
+  border: 1px solid hsl(200 100% 45% / 0.5) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 10px 40px -10px hsl(226 60% 2% / 0.8), 0 0 20px hsl(200 100% 45% / 0.25) !important;
+  backdrop-filter: blur(12px) !important;
+  padding: 16px !important;
+  max-width: 360px !important;
+}
+
+.driver-popover.saas-driver-popover .driver-popover-title {
+  color: hsl(200 100% 60%) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  margin-bottom: 8px !important;
+}
+
+.driver-popover.saas-driver-popover .driver-popover-description {
+  color: hsl(230 15% 75%) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  margin-bottom: 14px !important;
+}
+
+.driver-popover.saas-driver-popover .driver-popover-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+.driver-popover.saas-driver-popover .driver-popover-progress-text {
+  color: hsl(230 15% 60%) !important;
+  font-size: 11px !important;
+  font-family: monospace !important;
+}
+
+.driver-popover.saas-driver-popover .driver-popover-next-btn,
+.driver-popover.saas-driver-popover .driver-popover-done-btn {
+  background: hsl(200 100% 45%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  padding: 6px 12px !important;
+  cursor: pointer !important;
+  text-shadow: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.driver-popover.saas-driver-popover .driver-popover-next-btn:hover,
+.driver-popover.saas-driver-popover .driver-popover-done-btn:hover {
+  background: hsl(200 100% 55%) !important;
+  box-shadow: 0 0 12px hsl(200 100% 45% / 0.5) !important;
+}
+
+.driver-popover.saas-driver-popover .driver-popover-prev-btn {
+  background: transparent !important;
+  color: hsl(230 30% 92%) !important;
+  border: 1px solid hsl(224 20% 25%) !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  padding: 6px 12px !important;
+  cursor: pointer !important;
+  text-shadow: none !important;
+}
+
+.driver-popover.saas-driver-popover .driver-popover-prev-btn:hover {
+  background: hsl(224 20% 16%) !important;
+}
+
+.driver-popover.saas-driver-popover .driver-popover-close-btn {
+  color: hsl(230 15% 60%) !important;
+}
+
+.driver-popover.saas-driver-popover .driver-popover-close-btn:hover {
+  color: hsl(0 75% 60%) !important;
+}
